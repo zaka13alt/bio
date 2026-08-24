@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>zaka's bio</title>
     <script type="module" src="/idk.mjs"></script>
+
     <style>
         body {
             margin: 0;
@@ -13,20 +14,21 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             overflow: hidden;
         }
 
-        /* Particle Background Canvas */
+        /* Particle Background */
         #particles-js {
-            position: absolute;
+            position: fixed;
+            inset: 0;
             width: 100%;
             height: 100%;
             z-index: 1;
         }
 
-        /* Profile Card Styling */
+        /* Profile Card */
         .profile-card {
             position: relative;
             z-index: 2;
@@ -36,12 +38,24 @@
             border-radius: 20px;
             padding: 40px;
             width: 350px;
+            max-height: 85vh;
+            overflow-y: auto;
             text-align: center;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
             color: #fff;
+            scrollbar-width: thin;
         }
 
-        /* Circular Profile Picture */
+        .profile-card::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .profile-card::-webkit-scrollbar-thumb {
+            background: #444;
+            border-radius: 10px;
+        }
+
+        /* Profile Picture */
         .profile-img-container {
             width: 120px;
             height: 120px;
@@ -58,13 +72,14 @@
             box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
         }
 
-        /* Name and Bio */
+        /* Name */
         .profile-name {
             font-size: 1.5rem;
             font-weight: bold;
             margin-bottom: 10px;
         }
 
+        /* Title */
         .profile-title {
             font-size: 0.9rem;
             color: #888;
@@ -73,13 +88,127 @@
             letter-spacing: 2px;
         }
 
+        /* Bio */
         .profile-bio {
             font-size: 0.95rem;
             line-height: 1.6;
             color: #ccc;
         }
+
+        /* =========================
+           MUSIC PLAYER
+        ========================= */
+
+        .music-player {
+            margin-top: 25px;
+            padding: 18px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            text-align: left;
+        }
+
+        .music-title {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #777;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .current-song {
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 15px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        audio {
+            width: 100%;
+            height: 38px;
+            margin-bottom: 12px;
+        }
+
+        .music-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .music-btn {
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.07);
+            color: white;
+            width: 42px;
+            height: 38px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 16px;
+        }
+
+        .music-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-1px);
+        }
+
+        .music-btn.play {
+            width: 50px;
+            font-size: 18px;
+        }
+
+        /* Song List */
+        .song-list {
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        .song-list::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .song-list::-webkit-scrollbar-thumb {
+            background: #444;
+            border-radius: 10px;
+        }
+
+        .song {
+            padding: 9px 11px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.04);
+            color: #aaa;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+
+        .song:hover {
+            background: rgba(255, 255, 255, 0.09);
+            color: white;
+        }
+
+        .song.active {
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+        }
+
+        .song-number {
+            color: #666;
+            margin-right: 7px;
+        }
     </style>
 </head>
+
 <body>
 
     <!-- Particle Background -->
@@ -87,45 +216,122 @@
 
     <!-- Profile Card -->
     <div class="profile-card">
-        <div class="profile-img-container">
-            <!-- Replace the src URL with your own image link -->
-            <img src="https://cdn.jsdelivr.net/gh/zaka13alt/bio@main/images/IMG_0815.jpeg" alt="Profile Picture" class="profile-img">
-        </div>
-        <div class="profile-name">zaka13</div>
-        <div class="profile-title">dev, ig?</div>
-        <div class="profile-bio">
-            chill guy, 80% code, 20% skid, guy that makes wayyy to many ubg links for certain people, I know html, css, and javascript and node
-            </<img src="https://88x31.kate.pet/made_with_windows.gif" height="31" /> totally not a linux user
-        </div>
-    
-        
-        
-        
 
+        <div class="profile-img-container">
+            <img
+                src="https://cdn.jsdelivr.net/gh/zaka13alt/bio@main/images/IMG_0815.jpeg"
+                alt="Profile Picture"
+                class="profile-img"
+            >
+        </div>
+
+        <div class="profile-name">zaka13</div>
+
+        <div class="profile-title">dev, ig?</div>
+
+        <div class="profile-bio">
+            chill guy, 80% code, 20% skid, guy that makes wayyy to many
+            ubg links for certain people, I know html, css, and javascript and node
+
+            <br><br>
+
+            <img
+                src="https://88x31.kate.pet/made_with_windows.gif"
+                height="31"
+                alt="Made with Windows"
+            >
+
+            totally not a linux user
+        </div>
+
+        <!-- MUSIC PLAYER -->
+        <div class="music-player">
+
+            <div class="music-title">now playing</div>
+
+            <div class="current-song" id="currentSong">
+                Select a song
+            </div>
+
+            <audio id="audioPlayer" preload="metadata"></audio>
+
+            <div class="music-controls">
+
+                <button
+                    class="music-btn"
+                    id="previousBtn"
+                    title="Previous song"
+                >
+                    ⏮
+                </button>
+
+                <button
+                    class="music-btn play"
+                    id="playBtn"
+                    title="Play / Pause"
+                >
+                    ▶
+                </button>
+
+                <button
+                    class="music-btn"
+                    id="nextBtn"
+                    title="Next song"
+                >
+                    ⏭
+                </button>
+
+            </div>
+
+            <!-- SONG LIST -->
+            <div class="song-list" id="songList"></div>
+
+        </div>
 
     </div>
 
-    <!-- Particle.js Library -->
+    <!-- Particle.js -->
     <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
     <script>
         particlesJS("particles-js", {
             particles: {
-                number: { value: 80, density: { enable: true, value_area: 800 } },
-                color: { value: "#ffffff" },
+                number: {
+                    value: 80,
+                    density: {
+                        enable: true,
+                        value_area: 800
+                    }
+                },
+
+                color: {
+                    value: "#ffffff"
+                },
+
                 shape: {
                     type: "circle",
-                    stroke: { width: 0, color: "#000000" }
+                    stroke: {
+                        width: 0,
+                        color: "#000000"
+                    }
                 },
+
                 opacity: {
                     value: 0.5,
                     random: false,
-                    anim: { enable: false }
+                    anim: {
+                        enable: false
+                    }
                 },
+
                 size: {
                     value: 3,
                     random: true,
-                    anim: { enable: false }
+                    anim: {
+                        enable: false
+                    }
                 },
+
                 line_linked: {
                     enable: true,
                     distance: 150,
@@ -133,6 +339,7 @@
                     opacity: 0.4,
                     width: 1
                 },
+
                 move: {
                     enable: true,
                     speed: 2,
@@ -143,20 +350,170 @@
                     bounce: false
                 }
             },
+
             interactivity: {
                 detect_on: "canvas",
+
                 events: {
-                    onhover: { enable: true, mode: "repulse" },
-                    onclick: { enable: true, mode: "push" },
+                    onhover: {
+                        enable: true,
+                        mode: "repulse"
+                    },
+
+                    onclick: {
+                        enable: true,
+                        mode: "push"
+                    },
+
                     resize: true
                 },
+
                 modes: {
-                    repulse: { distance: 100, duration: 0.4 },
-                    push: { particles_nb: 4 }
+                    repulse: {
+                        distance: 100,
+                        duration: 0.4
+                    },
+
+                    push: {
+                        particles_nb: 4
+                    }
                 }
             },
+
             retina_detect: true
         });
     </script>
+
+    
+    <script>
+       
+
+       const songs = [
+    {
+        title: "SUPXR - IN MY HEaD",
+        path: "/SUPXR_-_IN_MY_HEAD_(mp3.pm).mp3"
+    },
+    {
+        title: "insta - luvfriendo",
+        path: "/insta_KLICKAUD.mp3"
+    }
+];
+
+        const audioPlayer = document.getElementById("audioPlayer");
+        const playBtn = document.getElementById("playBtn");
+        const previousBtn = document.getElementById("previousBtn");
+        const nextBtn = document.getElementById("nextBtn");
+        const currentSong = document.getElementById("currentSong");
+        const songList = document.getElementById("songList");
+
+        let currentIndex = 0;
+
+        /*  */
+        function buildSongList() {
+            songList.innerHTML = "";
+
+            songs.forEach((song, index) => {
+                const songElement = document.createElement("div");
+
+                songElement.className = "song";
+
+                songElement.innerHTML =
+                    `<span class="song-number">${index + 1}.</span>${song.title}`;
+
+                songElement.addEventListener("click", () => {
+                    loadSong(index, true);
+                });
+
+                songList.appendChild(songElement);
+            });
+        }
+
+        
+        function updateSongList() {
+            const songElements = document.querySelectorAll(".song");
+
+            songElements.forEach((element, index) => {
+                element.classList.toggle(
+                    "active",
+                    index === currentIndex
+                );
+            });
+        }
+
+        
+        function loadSong(index, autoplay = false) {
+            if (songs.length === 0) return;
+
+            currentIndex =
+                (index + songs.length) % songs.length;
+
+            const song = songs[currentIndex];
+
+            audioPlayer.src = song.path;
+            currentSong.textContent = song.title;
+
+            updateSongList();
+
+            if (autoplay) {
+                audioPlayer.play()
+                    .then(() => {
+                        playBtn.textContent = "⏸";
+                    })
+                    .catch(() => {
+                        playBtn.textContent = "▶";
+                    });
+            } else {
+                playBtn.textContent = "▶";
+            }
+        }
+
+       
+        playBtn.addEventListener("click", () => {
+            if (!audioPlayer.src) {
+                loadSong(currentIndex, true);
+                return;
+            }
+
+            if (audioPlayer.paused) {
+                audioPlayer.play();
+                playBtn.textContent = "⏸";
+            } else {
+                audioPlayer.pause();
+                playBtn.textContent = "▶";
+            }
+        });
+
+       
+        previousBtn.addEventListener("click", () => {
+            loadSong(currentIndex - 1, true);
+        });
+
+        
+        nextBtn.addEventListener("click", () => {
+            loadSong(currentIndex + 1, true);
+        });
+
+        
+        audioPlayer.addEventListener("ended", () => {
+            loadSong(currentIndex + 1, true);
+        });
+
+        
+        audioPlayer.addEventListener("play", () => {
+            playBtn.textContent = "⏸";
+        });
+
+        audioPlayer.addEventListener("pause", () => {
+            playBtn.textContent = "▶";
+        });
+
+        
+        buildSongList();
+
+        if (songs.length > 0) {
+            loadSong(0);
+        }
+    </script>
+
 </body>
 </html>
