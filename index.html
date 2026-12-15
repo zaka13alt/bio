@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>zaka's bio</title>
-    <script type="module" src="/idk.mjs"></script>
+    <script type="module" src="/js/typing.mjs"></script>
+    <script src="/js/songs.js" defer></script>
 
     <style>
         body {
@@ -219,8 +220,8 @@
 
         <div class="profile-img-container">
             <img
-                src="https://cdn.jsdelivr.net/gh/zaka13alt/bio@main/images/IMG_0815.jpeg"
-                alt="Profile Picture"
+                src="/images/IMG_0815.jpeg"
+                alt="zaka"
                 class="profile-img"
             >
         </div>
@@ -245,10 +246,7 @@
         </div>
         
         
-        
-        
-        
- and (yes i know the player is broken imna fix it later)
+    
     
 
         <!-- MUSIC PLAYER -->
@@ -392,126 +390,7 @@
     </script>
 
     
-    <script>
-       
-
     
-
-        const audioPlayer = document.getElementById("audioPlayer");
-        const playBtn = document.getElementById("playBtn");
-        const previousBtn = document.getElementById("previousBtn");
-        const nextBtn = document.getElementById("nextBtn");
-        const currentSong = document.getElementById("currentSong");
-        const songList = document.getElementById("songList");
-
-        let currentIndex = 0;
-
-        /*  */
-        function buildSongList() {
-            songList.innerHTML = "";
-
-            songs.forEach((song, index) => {
-                const songElement = document.createElement("div");
-
-                songElement.className = "song";
-
-                songElement.innerHTML =
-                    `<span class="song-number">${index + 1}.</span>${song.title}`;
-
-                songElement.addEventListener("click", () => {
-                    loadSong(index, true);
-                });
-
-                songList.appendChild(songElement);
-            });
-        }
-
-        
-        function updateSongList() {
-            const songElements = document.querySelectorAll(".song");
-
-            songElements.forEach((element, index) => {
-                element.classList.toggle(
-                    "active",
-                    index === currentIndex
-                );
-            });
-        }
-
-        
-        function loadSong(index, autoplay = false) {
-            if (songs.length === 0) return;
-
-            currentIndex =
-                (index + songs.length) % songs.length;
-
-            const song = songs[currentIndex];
-
-            audioPlayer.src = song.path;
-            currentSong.textContent = song.title;
-
-            updateSongList();
-
-            if (autoplay) {
-                audioPlayer.play()
-                    .then(() => {
-                        playBtn.textContent = "⏸";
-                    })
-                    .catch(() => {
-                        playBtn.textContent = "▶";
-                    });
-            } else {
-                playBtn.textContent = "▶";
-            }
-        }
-
-       
-        playBtn.addEventListener("click", () => {
-            if (!audioPlayer.src) {
-                loadSong(currentIndex, true);
-                return;
-            }
-
-            if (audioPlayer.paused) {
-                audioPlayer.play();
-                playBtn.textContent = "⏸";
-            } else {
-                audioPlayer.pause();
-                playBtn.textContent = "▶";
-            }
-        });
-
-       
-        previousBtn.addEventListener("click", () => {
-            loadSong(currentIndex - 1, true);
-        });
-
-        
-        nextBtn.addEventListener("click", () => {
-            loadSong(currentIndex + 1, true);
-        });
-
-        
-        audioPlayer.addEventListener("ended", () => {
-            loadSong(currentIndex + 1, true);
-        });
-
-        
-        audioPlayer.addEventListener("play", () => {
-            playBtn.textContent = "⏸";
-        });
-
-        audioPlayer.addEventListener("pause", () => {
-            playBtn.textContent = "▶";
-        });
-
-        
-        buildSongList();
-
-        if (songs.length > 0) {
-            loadSong(0);
-        }
-    </script>
 
 </body>
 </html>
